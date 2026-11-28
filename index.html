@@ -3,9 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Root Messenger</title>
-<meta name="description" content="Root is a private messenger with end-to-end encryption. No phone number, no email. Only a Root ID.">
+<title>Root Messenger — private messenger with end-to-end encryption</title>
+<meta name="description" content="Root is a private messenger with end-to-end encryption for iPhone and Windows. No phone number, no email. Only a Root ID.">
+<link rel="canonical" href="https://root-messenger.com/">
 <link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#120E1F">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Root Messenger">
+<meta property="og:title" content="Root Messenger — a private messenger that only needs a Root ID">
+<meta property="og:description" content="End-to-end encrypted chats and calls. No phone number, no email. For iPhone and Windows.">
+<meta property="og:url" content="https://root-messenger.com/">
+<meta property="og:image" content="https://root-messenger.com/icon.png">
+<meta name="twitter:card" content="summary">
 <style>
 :root {
   /* layout: dark opening band taken from the app icon, then light lilac sections in one 1080px column */
@@ -95,6 +105,27 @@ section h2 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 700; margin-botto
 
 footer { padding: 48px 0 56px; color: var(--ink-soft); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; }
+.faq { display: flex; flex-direction: column; gap: 12px; }
+.faq details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 4px 22px; }
+.faq summary { cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 18px; padding: 16px 0; list-style: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; flex: none; font-family: var(--mono); font-size: 22px; line-height: 1.2; color: var(--accent); }
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { color: var(--ink-soft); font-size: 16px; padding: 0 0 18px; max-width: 46em; }
+.badge.ready { background: #DDF5EA; color: #0F5C3F; }
+.dot.ready { background: #3DD598; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+@media (max-width: 720px) {
+  .bar { gap: 6px 12px; }
+  .langs { margin-left: auto; }
+  .nav { order: 3; flex: 1 1 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0 8px; font-size: 13px; }
+  .nav a { white-space: nowrap; }
+  .nav a { padding: 8px 0; }
+  .hero { padding: 28px 0 56px; gap: 28px; }
+  section { padding-top: 56px; }
+  .sec, .support { padding: 24px; }
+}
+@media (max-width: 380px) { .nav { flex-wrap: wrap; justify-content: flex-start; gap: 0 18px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -124,7 +155,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
         <p class="lead" data-i18n="heroLead">Root does not ask for a phone number or an email address. You create an identity on your device, get a Root ID and talk to the people you choose, with end-to-end encryption.</p>
         <div class="status">
           <span class="chip"><span class="dot"></span><span data-i18n="chipIos">iPhone: in App Store review</span></span>
-          <span class="chip"><span class="dot"></span><span data-i18n="chipWin">Windows: in development</span></span>
+          <span class="chip"><span class="dot ready"></span><span data-i18n="chipWin">Windows: test version ready</span></span>
         </div>
       </div>
       <div class="idcard" aria-label="Example of a Root ID and a chat">
@@ -160,7 +191,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
       <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><h3 data-i18n="f1t">Encrypted chats</h3><p data-i18n="f1p">Private and group messages, replies and reactions.</p></div></div>
       <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><h3 data-i18n="f2t">Voice and video calls</h3><p data-i18n="f2p">Calls between Root contacts, straight from the chat.</p></div></div>
       <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div><h3 data-i18n="f3t">Voice messages</h3><p data-i18n="f3p">Swipe to record and send when typing is not convenient.</p></div></div>
-      <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span><div><h3 data-i18n="f4t">Photos and files</h3><p data-i18n="f4p">Send photos and documents up to 3 MB.</p></div></div>
+      <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span><div><h3 data-i18n="f4t">Photos and files</h3><p data-i18n="f4p">Send photos and documents up to 2.5 MB.</p></div></div>
       <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19a6 6 0 0 1 12 0M15.5 19a4.5 4.5 0 0 1 5.5-4.2"/></svg></span><div><h3 data-i18n="f5t">Groups</h3><p data-i18n="f5p">Closed groups by invitation or open ones, with member roles.</p></div></div>
       <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg></span><div><h3 data-i18n="f6t">Control over contacts</h3><p data-i18n="f6p">Contact requests, and blocking for anyone you do not want to hear from.</p></div></div>
     </div>
@@ -191,7 +222,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
     <h2 data-i18n="dlTitle">Where to get Root</h2>
     <div class="dl">
       <div class="item"><span class="badge" data-i18n="dlIosB">In review</span><h3>iPhone</h3><p data-i18n="dlIosP">The app is going through App Store review. The download link will appear here after approval.</p></div>
-      <div class="item"><span class="badge" data-i18n="dlWinB">In development</span><h3>Windows</h3><p data-i18n="dlWinP">A desktop version for Windows is being built. It will use the same Root ID as the phone app.</p></div>
+      <div class="item"><span class="badge ready" data-i18n="dlWinB">Test version</span><h3>Windows</h3><p data-i18n="dlWinP">The desktop app for Windows works with the same Root ID as the phone and is in testing. The public download will appear here.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-i18n="faqTitle">Questions people ask</h2>
+    <div class="faq">
+      <details><summary data-i18n="q1">I forgot my recovery password. Can it be reset?</summary><p data-i18n="a1">No. Root has no phone number or email on file, so there is nothing to send a reset link to. On a device where you are still signed in, the app keeps working. Keep the password somewhere safe.</p></details>
+      <details><summary data-i18n="q2">I signed in on a new phone and my chats are empty. Why?</summary><p data-i18n="a2">Your Root ID and password restore your identity and your contacts. Message history is stored only on the device where the messages were received, not on our servers, so it does not move to a new device.</p></details>
+      <details><summary data-i18n="q3">How do I report or block someone?</summary><p data-i18n="a3">Long-press a message and choose Report, or open the contact and choose Report user or Block user. We review reports within 24 hours. You can also write to us at the address below.</p></details>
     </div>
   </div>
 </section>
@@ -202,9 +244,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
       <div>
         <h2 style="margin-bottom: 4px" data-i18n="supTitle">ROOT Support</h2>
         <p data-i18n="supP">Questions about the app, your account or privacy? Write to us and describe what happened.</p>
-        <span class="mail">toderi@meta.ua</span>
+        <span class="mail">toderi21@icloud.com</span>
       </div>
-      <a class="btn" href="mailto:toderi@meta.ua" data-i18n="supBtn">Write an email</a>
+      <a class="btn" href="mailto:toderi21@icloud.com" data-i18n="supBtn">Write an email</a>
     </div>
   </div>
 </section>
@@ -213,7 +255,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
 <footer>
   <div class="wrap">
     <span>© 2026 Root Messenger</span>
-    <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
+    <nav aria-label="Legal">
+      <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
+      <a href="https://gist.github.com/toderi/303057129cb6d2609029796ab0bc893f" rel="noopener" data-i18n="footTerms">Terms of Use</a>
+      <a href="mailto:toderi21@icloud.com" data-i18n="footContact">Contact us</a>
+    </nav>
   </div>
 </footer>
 
@@ -224,18 +270,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
       navFeatures: "Можливості", navSecurity: "Безпека", navDownload: "Завантажити", navSupport: "Підтримка",
       tagline: "Без телефону · Без email · Без відстеження",
       heroTitle: "Приватний месенджер, якому потрібен лише Root ID",
-      heroLead: "Root не просить номер телефону чи електронну пошту. Ви створюєте identity на своєму пристрої, отримуєте Root ID і спілкуєтеся з тими, кого обрали самі, з наскрізним шифруванням.",
-      chipIos: "iPhone: на перевірці в App Store", chipWin: "Windows: у розробці",
+      heroLead: "Root не просить номер телефону чи електронну пошту. Ви створюєте профіль на своєму пристрої, отримуєте Root ID і спілкуєтеся з тими, кого обрали самі, з наскрізним шифруванням.",
+      chipIos: "iPhone: на перевірці в App Store", chipWin: "Windows: тестова версія готова",
       idLabel: "Ваш Root ID (приклад)", bubble1: "Це я. Додай мене в Root.", bubble2: "Запит прийнято. Відтепер пишемо тут.", e2e: "Наскрізне шифрування",
       startTitle: "З чого почати",
-      s1t: "Створіть identity", s1p: "Оберіть ім'я профілю та пароль відновлення. Більше нічого не потрібно.",
+      s1t: "Створіть профіль", s1p: "Оберіть ім'я профілю та пароль відновлення. Більше нічого не потрібно.",
       s2t: "Отримайте Root ID", s2p: "Застосунок згенерує короткий ID. Він замінює номер телефону: діліться ним лише з тими, з ким хочете спілкуватися.",
       s3t: "Прийміть запит", s3p: "Ніхто не може написати вам просто так. Контакт надсилає запит, і чат відкривається після того, як ви його приймете.",
       featTitle: "Що всередині",
       f1t: "Зашифровані чати", f1p: "Особисті та групові повідомлення, відповіді й реакції.",
       f2t: "Голосові та відеодзвінки", f2p: "Дзвінки між контактами Root прямо з чату.",
       f3t: "Голосові повідомлення", f3p: "Проведіть, щоб записати й надіслати, коли друкувати незручно.",
-      f4t: "Фото та файли", f4p: "Надсилайте фото й документи до 3 МБ.",
+      f4t: "Фото та файли", f4p: "Надсилайте фото й документи до 2,5 МБ.",
       f5t: "Групи", f5p: "Закриті групи за запрошенням або відкриті, з ролями учасників.",
       f6t: "Контроль над контактами", f6p: "Запити на контакт і блокування тих, кого ви не хочете чути.",
       secTitle: "Безпека простими словами",
@@ -243,30 +289,35 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
       sec2: "Обліковий запис складається з Root ID і пароля відновлення. До нього не прив'язано ні номер телефону, ні пошту.",
       sec3: "Ви можете звірити код безпеки з контактом і переконатися, що між вами нікого немає.",
       sec4: "Root не продає дані користувачів третім сторонам.",
-      asideT: "Збережіть пароль відновлення", asideP: "Він відновлює вашу identity на новому пристрої. Root не зберігає ваш телефон чи пошту, тому іншого способу підтвердити, що акаунт ваш, немає.",
+      asideT: "Збережіть пароль відновлення", asideP: "Він відновлює ваш профіль на новому пристрої. Root не зберігає ваш телефон чи пошту, тому іншого способу підтвердити, що акаунт ваш, немає.",
       privacyLink: "Читати політику приватності",
       dlTitle: "Де взяти Root",
       dlIosB: "На перевірці", dlIosP: "Застосунок проходить перевірку App Store. Посилання для завантаження з'явиться тут після схвалення.",
-      dlWinB: "У розробці", dlWinP: "Версія для Windows розробляється. Вона працюватиме з тим самим Root ID, що й застосунок на телефоні.",
+      dlWinB: "Тестова версія", dlWinP: "Застосунок для Windows працює з тим самим Root ID, що й на телефоні, і зараз тестується. Публічне завантаження зʼявиться тут.",
       supTitle: "Підтримка ROOT", supP: "Є питання щодо застосунку, акаунта чи приватності? Напишіть нам і опишіть, що сталося.", supBtn: "Написати листа",
+      faqTitle: "Часті запитання",
+      q1: "Я забув пароль відновлення. Його можна скинути?", a1: "Ні. Root не зберігає номер телефону чи пошту, тож надіслати посилання для скидання нікуди. На пристрої, де ви вже ввійшли, застосунок працює далі. Зберігайте пароль у надійному місці.",
+      q2: "Я ввійшов на новому телефоні, а чати порожні. Чому?", a2: "Root ID і пароль відновлюють вашу особу та контакти. Історія повідомлень зберігається лише на пристрої, де їх отримано, а не на наших серверах, тому на новий пристрій вона не переноситься.",
+      q3: "Як поскаржитися на людину або заблокувати її?", a3: "Затисніть повідомлення й оберіть «Report» або відкрийте контакт і оберіть «Report user» чи «Block user». Скарги ми розглядаємо протягом 24 годин. Також можна написати нам на адресу нижче.",
+      footTerms: "Умови використання", footContact: "Звʼязатися з нами",
       footPrivacy: "Політика приватності"
     },
     ru: {
       navFeatures: "Возможности", navSecurity: "Безопасность", navDownload: "Скачать", navSupport: "Поддержка",
       tagline: "Без телефона · Без email · Без отслеживания",
       heroTitle: "Приватный мессенджер, которому нужен только Root ID",
-      heroLead: "Root не просит номер телефона или электронную почту. Вы создаёте identity на своём устройстве, получаете Root ID и общаетесь с теми, кого выбрали сами, со сквозным шифрованием.",
-      chipIos: "iPhone: на проверке в App Store", chipWin: "Windows: в разработке",
+      heroLead: "Root не просит номер телефона или электронную почту. Вы создаёте профиль на своём устройстве, получаете Root ID и общаетесь с теми, кого выбрали сами, со сквозным шифрованием.",
+      chipIos: "iPhone: на проверке в App Store", chipWin: "Windows: тестовая версия готова",
       idLabel: "Ваш Root ID (пример)", bubble1: "Это я. Добавь меня в Root.", bubble2: "Запрос принят. Теперь пишем здесь.", e2e: "Сквозное шифрование",
       startTitle: "С чего начать",
-      s1t: "Создайте identity", s1p: "Выберите имя профиля и пароль восстановления. Больше ничего не нужно.",
+      s1t: "Создайте профиль", s1p: "Выберите имя профиля и пароль восстановления. Больше ничего не нужно.",
       s2t: "Получите Root ID", s2p: "Приложение создаст короткий ID. Он заменяет номер телефона: делитесь им только с теми, с кем хотите общаться.",
       s3t: "Примите запрос", s3p: "Никто не может написать вам просто так. Контакт отправляет запрос, и чат открывается после того, как вы его примете.",
       featTitle: "Что внутри",
       f1t: "Зашифрованные чаты", f1p: "Личные и групповые сообщения, ответы и реакции.",
       f2t: "Голосовые и видеозвонки", f2p: "Звонки между контактами Root прямо из чата.",
       f3t: "Голосовые сообщения", f3p: "Проведите, чтобы записать и отправить, когда печатать неудобно.",
-      f4t: "Фото и файлы", f4p: "Отправляйте фото и документы до 3 МБ.",
+      f4t: "Фото и файлы", f4p: "Отправляйте фото и документы до 2,5 МБ.",
       f5t: "Группы", f5p: "Закрытые группы по приглашению или открытые, с ролями участников.",
       f6t: "Контроль над контактами", f6p: "Запросы на контакт и блокировка тех, кого вы не хотите слышать.",
       secTitle: "Безопасность простыми словами",
@@ -274,12 +325,17 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
       sec2: "Аккаунт состоит из Root ID и пароля восстановления. К нему не привязаны ни номер телефона, ни почта.",
       sec3: "Вы можете сверить код безопасности с контактом и убедиться, что между вами никого нет.",
       sec4: "Root не продаёт данные пользователей третьим лицам.",
-      asideT: "Сохраните пароль восстановления", asideP: "Он восстанавливает вашу identity на новом устройстве. Root не хранит ваш телефон или почту, поэтому другого способа подтвердить, что аккаунт ваш, нет.",
+      asideT: "Сохраните пароль восстановления", asideP: "Он восстанавливает ваш профиль на новом устройстве. Root не хранит ваш телефон или почту, поэтому другого способа подтвердить, что аккаунт ваш, нет.",
       privacyLink: "Читать политику приватности",
       dlTitle: "Где взять Root",
       dlIosB: "На проверке", dlIosP: "Приложение проходит проверку App Store. Ссылка для скачивания появится здесь после одобрения.",
-      dlWinB: "В разработке", dlWinP: "Версия для Windows разрабатывается. Она будет работать с тем же Root ID, что и приложение на телефоне.",
+      dlWinB: "Тестовая версия", dlWinP: "Приложение для Windows работает с тем же Root ID, что и на телефоне, и сейчас тестируется. Публичная загрузка появится здесь.",
       supTitle: "Поддержка ROOT", supP: "Есть вопрос о приложении, аккаунте или приватности? Напишите нам и опишите, что произошло.", supBtn: "Написать письмо",
+      faqTitle: "Частые вопросы",
+      q1: "Я забыл пароль восстановления. Его можно сбросить?", a1: "Нет. Root не хранит номер телефона и почту, поэтому отправить ссылку для сброса некуда. На устройстве, где вы уже вошли, приложение продолжает работать. Храните пароль в надёжном месте.",
+      q2: "Я вошёл на новом телефоне, а чаты пустые. Почему?", a2: "Root ID и пароль восстанавливают вашу личность и контакты. История сообщений хранится только на устройстве, где они получены, а не на наших серверах, поэтому на новое устройство она не переносится.",
+      q3: "Как пожаловаться на человека или заблокировать его?", a3: "Зажмите сообщение и выберите «Report» или откройте контакт и выберите «Report user» либо «Block user». Жалобы мы рассматриваем в течение 24 часов. Также можно написать нам по адресу ниже.",
+      footTerms: "Условия использования", footContact: "Связаться с нами",
       footPrivacy: "Политика приватности"
     }
   };
