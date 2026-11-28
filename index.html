@@ -113,6 +113,9 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: 
 .faq details[open] summary::after { content: "\2212"; }
 .faq details p { color: var(--ink-soft); font-size: 16px; padding: 0 0 18px; max-width: 46em; }
 .badge.ready { background: #DDF5EA; color: #0F5C3F; }
+.dl a.btn { align-self: flex-start; margin-top: 8px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 14px; }
+.dl a.btn:hover { background: #6A59E6; }
+.dl .item p.note { font-size: 14px; }
 .dot.ready { background: #3DD598; }
 footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 @media (max-width: 720px) {
@@ -155,7 +158,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
         <p class="lead" data-i18n="heroLead">Root does not ask for a phone number or an email address. You create an identity on your device, get a Root ID and talk to the people you choose, with end-to-end encryption.</p>
         <div class="status">
           <span class="chip"><span class="dot"></span><span data-i18n="chipIos">iPhone: in App Store review</span></span>
-          <span class="chip"><span class="dot ready"></span><span data-i18n="chipWin">Windows: test version ready</span></span>
+          <span class="chip"><span class="dot ready"></span><span data-i18n="chipWin">Windows: available to download</span></span>
         </div>
       </div>
       <div class="idcard" aria-label="Example of a Root ID and a chat">
@@ -222,7 +225,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
     <h2 data-i18n="dlTitle">Where to get Root</h2>
     <div class="dl">
       <div class="item"><span class="badge" data-i18n="dlIosB">In review</span><h3>iPhone</h3><p data-i18n="dlIosP">The app is going through App Store review. The download link will appear here after approval.</p></div>
-      <div class="item"><span class="badge ready" data-i18n="dlWinB">Test version</span><h3>Windows</h3><p data-i18n="dlWinP">The desktop app for Windows works with the same Root ID as the phone and is in testing. The public download will appear here.</p></div>
+      <div class="item"><span class="badge ready" data-i18n="dlWinB">Available</span><h3>Windows</h3><p data-i18n="dlWinP">The desktop app works with the same Root ID as the phone and updates itself. For Windows 10 and 11, 64-bit.</p><a class="btn" href="https://github.com/toderi/root-desktop-releases/releases/download/v1.0.1/Root-Messenger-Setup-1.0.1.exe" data-i18n="dlWinBtn">Download for Windows</a><p class="note" data-i18n="dlWinNote">The installer is not signed yet, so Windows may warn about an unknown publisher. Choose "More info", then "Run anyway".</p></div>
     </div>
   </div>
 </section>
@@ -271,7 +274,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
       tagline: "Без телефону · Без email · Без відстеження",
       heroTitle: "Приватний месенджер, якому потрібен лише Root ID",
       heroLead: "Root не просить номер телефону чи електронну пошту. Ви створюєте профіль на своєму пристрої, отримуєте Root ID і спілкуєтеся з тими, кого обрали самі, з наскрізним шифруванням.",
-      chipIos: "iPhone: на перевірці в App Store", chipWin: "Windows: тестова версія готова",
+      chipIos: "iPhone: на перевірці в App Store", chipWin: "Windows: можна завантажити",
       idLabel: "Ваш Root ID (приклад)", bubble1: "Це я. Додай мене в Root.", bubble2: "Запит прийнято. Відтепер пишемо тут.", e2e: "Наскрізне шифрування",
       startTitle: "З чого почати",
       s1t: "Створіть профіль", s1p: "Оберіть ім'я профілю та пароль відновлення. Більше нічого не потрібно.",
@@ -293,7 +296,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
       privacyLink: "Читати політику приватності",
       dlTitle: "Де взяти Root",
       dlIosB: "На перевірці", dlIosP: "Застосунок проходить перевірку App Store. Посилання для завантаження з'явиться тут після схвалення.",
-      dlWinB: "Тестова версія", dlWinP: "Застосунок для Windows працює з тим самим Root ID, що й на телефоні, і зараз тестується. Публічне завантаження зʼявиться тут.",
+      dlWinB: "Доступно", dlWinP: "Застосунок для компʼютера працює з тим самим Root ID, що й на телефоні, і оновлюється сам. Для Windows 10 та 11, 64-біт.", dlWinBtn: "Завантажити для Windows", dlWinNote: "Інсталятор поки не підписаний, тому Windows може попередити про невідомого видавця. Натисніть «Докладніше», потім «Усе одно виконати».",
       supTitle: "Підтримка ROOT", supP: "Є питання щодо застосунку, акаунта чи приватності? Напишіть нам і опишіть, що сталося.", supBtn: "Написати листа",
       faqTitle: "Часті запитання",
       q1: "Я забув пароль відновлення. Його можна скинути?", a1: "Ні. Root не зберігає номер телефону чи пошту, тож надіслати посилання для скидання нікуди. На пристрої, де ви вже ввійшли, застосунок працює далі. Зберігайте пароль у надійному місці.",
@@ -307,7 +310,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
       tagline: "Без телефона · Без email · Без отслеживания",
       heroTitle: "Приватный мессенджер, которому нужен только Root ID",
       heroLead: "Root не просит номер телефона или электронную почту. Вы создаёте профиль на своём устройстве, получаете Root ID и общаетесь с теми, кого выбрали сами, со сквозным шифрованием.",
-      chipIos: "iPhone: на проверке в App Store", chipWin: "Windows: тестовая версия готова",
+      chipIos: "iPhone: на проверке в App Store", chipWin: "Windows: можно скачать",
       idLabel: "Ваш Root ID (пример)", bubble1: "Это я. Добавь меня в Root.", bubble2: "Запрос принят. Теперь пишем здесь.", e2e: "Сквозное шифрование",
       startTitle: "С чего начать",
       s1t: "Создайте профиль", s1p: "Выберите имя профиля и пароль восстановления. Больше ничего не нужно.",
@@ -329,7 +332,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
       privacyLink: "Читать политику приватности",
       dlTitle: "Где взять Root",
       dlIosB: "На проверке", dlIosP: "Приложение проходит проверку App Store. Ссылка для скачивания появится здесь после одобрения.",
-      dlWinB: "Тестовая версия", dlWinP: "Приложение для Windows работает с тем же Root ID, что и на телефоне, и сейчас тестируется. Публичная загрузка появится здесь.",
+      dlWinB: "Доступно", dlWinP: "Приложение для компьютера работает с тем же Root ID, что и на телефоне, и обновляется само. Для Windows 10 и 11, 64-бит.", dlWinBtn: "Скачать для Windows", dlWinNote: "Установщик пока не подписан, поэтому Windows может предупредить о неизвестном издателе. Нажмите «Подробнее», затем «Выполнить в любом случае».",
       supTitle: "Поддержка ROOT", supP: "Есть вопрос о приложении, аккаунте или приватности? Напишите нам и опишите, что произошло.", supBtn: "Написать письмо",
       faqTitle: "Частые вопросы",
       q1: "Я забыл пароль восстановления. Его можно сбросить?", a1: "Нет. Root не хранит номер телефона и почту, поэтому отправить ссылку для сброса некуда. На устройстве, где вы уже вошли, приложение продолжает работать. Храните пароль в надёжном месте.",
