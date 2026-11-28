@@ -1,27 +1,311 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>ROOT Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root Messenger</title>
+<meta name="description" content="Root is a private messenger with end-to-end encryption. No phone number, no email. Only a Root ID.">
+<link rel="icon" href="favicon.png">
+<style>
+:root {
+  /* layout: dark opening band taken from the app icon, then light lilac sections in one 1080px column */
+  --ink: #2B2540;
+  --ink-soft: #5E5780;
+  --ground: #F6F4FF;
+  --card: #FFFFFF;
+  --accent: #7C6CF0;
+  --accent-soft: #E9E5FF;
+  --night: #120E1F;
+  --night-soft: #C9C2E8;
+  --ok: #1E9E6E;
+  --line: #E2DDF5;
+  --display: "Segoe UI Variable Display", "SF Pro Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --body: "Segoe UI Variable Text", "SF Pro Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+img { max-width: 100%; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+.top { background: var(--night); color: #fff; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 16px 0; }
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: 0.08em; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 22px; flex: 1 1 280px; }
+.nav a { color: var(--night-soft); text-decoration: none; font-weight: 600; padding: 10px 0; }
+.nav a:hover { color: #fff; }
+.langs { display: flex; gap: 6px; }
+.langs button { font: inherit; font-size: 14px; font-weight: 700; min-width: 44px; min-height: 40px; border-radius: 10px; border: 1px solid #3A3158; background: transparent; color: var(--night-soft); cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 56px 0 72px; }
+.hero-text { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.hero h1 { font-size: clamp(34px, 5.4vw, 58px); line-height: 1.08; font-weight: 700; }
+.hero p.lead { font-size: 20px; color: var(--night-soft); max-width: 34em; }
+.tagline { font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; color: #A99BF8; text-transform: uppercase; }
+.status { display: flex; flex-wrap: wrap; gap: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #3A3158; border-radius: 14px; padding: 12px 16px; font-weight: 600; color: #fff; background: #1C1630; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #FFB454; flex: none; }
+
+.idcard { flex: 1 1 320px; min-width: 0; background: #1C1630; border: 1px solid #3A3158; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.idcard .label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; color: #A9A2C2; text-transform: uppercase; }
+.rootid { font-family: var(--mono); font-size: clamp(28px, 6vw, 40px); font-weight: 700; letter-spacing: 0.08em; color: #fff; }
+.bubble { max-width: 85%; padding: 12px 16px; border-radius: 18px; font-size: 16px; line-height: 1.45; }
+.bubble.in { background: #2A2244; color: #fff; align-self: flex-start; border-bottom-left-radius: 6px; }
+.bubble.out { background: var(--accent); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; }
+.e2e { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #A9A2C2; }
+.e2e svg { flex: none; }
+
+section { padding: 72px 0 0; }
+section h2 { font-size: clamp(26px, 3.6vw, 36px); font-weight: 700; margin-bottom: 28px; }
+.steps, .grid { display: flex; flex-wrap: wrap; gap: 18px; }
+.step { flex: 1 1 280px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.step .n { font-family: var(--mono); font-weight: 700; color: var(--accent); font-size: 14px; letter-spacing: 0.1em; }
+.step h3, .feat h3 { font-size: 19px; font-weight: 700; }
+.step p, .feat p { color: var(--ink-soft); font-size: 16px; }
+.feat { flex: 1 1 300px; display: flex; gap: 16px; align-items: flex-start; padding: 6px 0; }
+.feat .ic { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; }
+.feat div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+
+.sec { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 28px; }
+.sec ul { flex: 1 1 420px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+.sec li { display: flex; gap: 12px; align-items: flex-start; }
+.sec li svg { flex: none; margin-top: 4px; color: var(--ok); }
+.sec aside { flex: 1 1 260px; background: var(--ground); border-radius: 18px; padding: 22px; font-size: 15px; color: var(--ink-soft); display: flex; flex-direction: column; gap: 10px; }
+.sec aside strong { color: var(--ink); font-size: 16px; }
+
+.dl { display: flex; flex-wrap: wrap; gap: 18px; }
+.dl .item { flex: 1 1 300px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.dl .item h3 { font-size: 19px; }
+.dl .item p { color: var(--ink-soft); font-size: 16px; }
+.badge { align-self: flex-start; font-size: 13px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #FFF1DB; color: #7A4A00; }
+
+.support { background: var(--night); color: #fff; border-radius: 24px; padding: 32px; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; }
+.support div { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.support p { color: var(--night-soft); }
+.support .mail { font-family: var(--mono); font-size: clamp(18px, 4.4vw, 24px); color: #fff; overflow-wrap: anywhere; }
+.support a.btn { flex: none; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 14px; }
+
+footer { padding: 48px 0 56px; color: var(--ink-soft); font-size: 15px; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 28px; justify-content: space-between; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-<h1>ROOT Support</h1>
 
-<p>ROOT is a private messaging platform based on Root ID.</p>
+<div class="top" id="top">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="#top"><img src="icon.png" alt="" width="40" height="40">ROOT</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#security" data-i18n="navSecurity">Security</a>
+        <a href="#download" data-i18n="navDownload">Download</a>
+        <a href="#support" data-i18n="navSupport">Support</a>
+      </nav>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" id="lang-en" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-uk" data-lang="uk" aria-pressed="false">UA</button>
+        <button type="button" id="lang-ru" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
 
-<h2>Support</h2>
+    <div class="hero">
+      <div class="hero-text">
+        <span class="tagline" data-i18n="tagline">No phone · No email · No tracking</span>
+        <h1 data-i18n="heroTitle">A private messenger that only needs a Root ID</h1>
+        <p class="lead" data-i18n="heroLead">Root does not ask for a phone number or an email address. You create an identity on your device, get a Root ID and talk to the people you choose, with end-to-end encryption.</p>
+        <div class="status">
+          <span class="chip"><span class="dot"></span><span data-i18n="chipIos">iPhone: in App Store review</span></span>
+          <span class="chip"><span class="dot"></span><span data-i18n="chipWin">Windows: in development</span></span>
+        </div>
+      </div>
+      <div class="idcard" aria-label="Example of a Root ID and a chat">
+        <span class="label" data-i18n="idLabel">Your Root ID (example)</span>
+        <span class="rootid">RTNA-VELO</span>
+        <div class="bubble in" data-i18n="bubble1">It's me. Add me in Root.</div>
+        <div class="bubble out" data-i18n="bubble2">Request accepted. Talk here from now on.</div>
+        <span class="e2e">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span data-i18n="e2e">End-to-end encrypted</span>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
 
-<p>Email: toderi@meta.ua</p>
+<main>
+<section id="start">
+  <div class="wrap">
+    <h2 data-i18n="startTitle">How you start</h2>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3 data-i18n="s1t">Create an identity</h3><p data-i18n="s1p">Choose a profile name and a recovery password. Nothing else is required.</p></div>
+      <div class="step"><span class="n">02</span><h3 data-i18n="s2t">Get your Root ID</h3><p data-i18n="s2p">The app generates a short ID. It replaces the phone number: share it only with people you want to talk to.</p></div>
+      <div class="step"><span class="n">03</span><h3 data-i18n="s3t">Accept a request</h3><p data-i18n="s3p">Nobody can write to you out of nowhere. A contact sends a request, and the chat opens after you accept it.</p></div>
+    </div>
+  </div>
+</section>
 
-<h2>Features</h2>
+<section id="features">
+  <div class="wrap">
+    <h2 data-i18n="featTitle">What is inside</h2>
+    <div class="grid">
+      <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><h3 data-i18n="f1t">Encrypted chats</h3><p data-i18n="f1p">Private and group messages, replies and reactions.</p></div></div>
+      <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><h3 data-i18n="f2t">Voice and video calls</h3><p data-i18n="f2p">Calls between Root contacts, straight from the chat.</p></div></div>
+      <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div><h3 data-i18n="f3t">Voice messages</h3><p data-i18n="f3p">Swipe to record and send when typing is not convenient.</p></div></div>
+      <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></svg></span><div><h3 data-i18n="f4t">Photos and files</h3><p data-i18n="f4p">Send photos and documents up to 3 MB.</p></div></div>
+      <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19a6 6 0 0 1 12 0M15.5 19a4.5 4.5 0 0 1 5.5-4.2"/></svg></span><div><h3 data-i18n="f5t">Groups</h3><p data-i18n="f5p">Closed groups by invitation or open ones, with member roles.</p></div></div>
+      <div class="feat"><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg></span><div><h3 data-i18n="f6t">Control over contacts</h3><p data-i18n="f6p">Contact requests, and blocking for anyone you do not want to hear from.</p></div></div>
+    </div>
+  </div>
+</section>
 
-<ul>
-<li>Private messaging</li>
-<li>Root ID accounts</li>
-<li>Voice calls</li>
-<li>Contact requests</li>
-</ul>
+<section id="security">
+  <div class="wrap">
+    <h2 data-i18n="secTitle">Security in plain words</h2>
+    <div class="sec">
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sec1">Messages are encrypted on your device before they are sent and decrypted only on the device of the person you write to.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sec2">An account is a Root ID and a recovery password. No phone number and no email are linked to it.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sec3">You can compare a security code with your contact to make sure nobody stands between you.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sec4">Root does not sell user data to third parties.</span></li>
+      </ul>
+      <aside>
+        <strong data-i18n="asideT">Keep your recovery password</strong>
+        <span data-i18n="asideP">It restores your identity on a new device. Because Root has no phone number or email on file, there is no other way to prove the account is yours.</span>
+        <a href="privacy.html" data-i18n="privacyLink">Read the privacy policy</a>
+      </aside>
+    </div>
+  </div>
+</section>
 
+<section id="download">
+  <div class="wrap">
+    <h2 data-i18n="dlTitle">Where to get Root</h2>
+    <div class="dl">
+      <div class="item"><span class="badge" data-i18n="dlIosB">In review</span><h3>iPhone</h3><p data-i18n="dlIosP">The app is going through App Store review. The download link will appear here after approval.</p></div>
+      <div class="item"><span class="badge" data-i18n="dlWinB">In development</span><h3>Windows</h3><p data-i18n="dlWinP">A desktop version for Windows is being built. It will use the same Root ID as the phone app.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <div class="support">
+      <div>
+        <h2 style="margin-bottom: 4px" data-i18n="supTitle">ROOT Support</h2>
+        <p data-i18n="supP">Questions about the app, your account or privacy? Write to us and describe what happened.</p>
+        <span class="mail">toderi@meta.ua</span>
+      </div>
+      <a class="btn" href="mailto:toderi@meta.ua" data-i18n="supBtn">Write an email</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Root Messenger</span>
+    <a href="privacy.html" data-i18n="footPrivacy">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var T = {
+    uk: {
+      navFeatures: "Можливості", navSecurity: "Безпека", navDownload: "Завантажити", navSupport: "Підтримка",
+      tagline: "Без телефону · Без email · Без відстеження",
+      heroTitle: "Приватний месенджер, якому потрібен лише Root ID",
+      heroLead: "Root не просить номер телефону чи електронну пошту. Ви створюєте identity на своєму пристрої, отримуєте Root ID і спілкуєтеся з тими, кого обрали самі, з наскрізним шифруванням.",
+      chipIos: "iPhone: на перевірці в App Store", chipWin: "Windows: у розробці",
+      idLabel: "Ваш Root ID (приклад)", bubble1: "Це я. Додай мене в Root.", bubble2: "Запит прийнято. Відтепер пишемо тут.", e2e: "Наскрізне шифрування",
+      startTitle: "З чого почати",
+      s1t: "Створіть identity", s1p: "Оберіть ім'я профілю та пароль відновлення. Більше нічого не потрібно.",
+      s2t: "Отримайте Root ID", s2p: "Застосунок згенерує короткий ID. Він замінює номер телефону: діліться ним лише з тими, з ким хочете спілкуватися.",
+      s3t: "Прийміть запит", s3p: "Ніхто не може написати вам просто так. Контакт надсилає запит, і чат відкривається після того, як ви його приймете.",
+      featTitle: "Що всередині",
+      f1t: "Зашифровані чати", f1p: "Особисті та групові повідомлення, відповіді й реакції.",
+      f2t: "Голосові та відеодзвінки", f2p: "Дзвінки між контактами Root прямо з чату.",
+      f3t: "Голосові повідомлення", f3p: "Проведіть, щоб записати й надіслати, коли друкувати незручно.",
+      f4t: "Фото та файли", f4p: "Надсилайте фото й документи до 3 МБ.",
+      f5t: "Групи", f5p: "Закриті групи за запрошенням або відкриті, з ролями учасників.",
+      f6t: "Контроль над контактами", f6p: "Запити на контакт і блокування тих, кого ви не хочете чути.",
+      secTitle: "Безпека простими словами",
+      sec1: "Повідомлення шифруються на вашому пристрої перед надсиланням і розшифровуються лише на пристрої того, кому ви пишете.",
+      sec2: "Обліковий запис складається з Root ID і пароля відновлення. До нього не прив'язано ні номер телефону, ні пошту.",
+      sec3: "Ви можете звірити код безпеки з контактом і переконатися, що між вами нікого немає.",
+      sec4: "Root не продає дані користувачів третім сторонам.",
+      asideT: "Збережіть пароль відновлення", asideP: "Він відновлює вашу identity на новому пристрої. Root не зберігає ваш телефон чи пошту, тому іншого способу підтвердити, що акаунт ваш, немає.",
+      privacyLink: "Читати політику приватності",
+      dlTitle: "Де взяти Root",
+      dlIosB: "На перевірці", dlIosP: "Застосунок проходить перевірку App Store. Посилання для завантаження з'явиться тут після схвалення.",
+      dlWinB: "У розробці", dlWinP: "Версія для Windows розробляється. Вона працюватиме з тим самим Root ID, що й застосунок на телефоні.",
+      supTitle: "Підтримка ROOT", supP: "Є питання щодо застосунку, акаунта чи приватності? Напишіть нам і опишіть, що сталося.", supBtn: "Написати листа",
+      footPrivacy: "Політика приватності"
+    },
+    ru: {
+      navFeatures: "Возможности", navSecurity: "Безопасность", navDownload: "Скачать", navSupport: "Поддержка",
+      tagline: "Без телефона · Без email · Без отслеживания",
+      heroTitle: "Приватный мессенджер, которому нужен только Root ID",
+      heroLead: "Root не просит номер телефона или электронную почту. Вы создаёте identity на своём устройстве, получаете Root ID и общаетесь с теми, кого выбрали сами, со сквозным шифрованием.",
+      chipIos: "iPhone: на проверке в App Store", chipWin: "Windows: в разработке",
+      idLabel: "Ваш Root ID (пример)", bubble1: "Это я. Добавь меня в Root.", bubble2: "Запрос принят. Теперь пишем здесь.", e2e: "Сквозное шифрование",
+      startTitle: "С чего начать",
+      s1t: "Создайте identity", s1p: "Выберите имя профиля и пароль восстановления. Больше ничего не нужно.",
+      s2t: "Получите Root ID", s2p: "Приложение создаст короткий ID. Он заменяет номер телефона: делитесь им только с теми, с кем хотите общаться.",
+      s3t: "Примите запрос", s3p: "Никто не может написать вам просто так. Контакт отправляет запрос, и чат открывается после того, как вы его примете.",
+      featTitle: "Что внутри",
+      f1t: "Зашифрованные чаты", f1p: "Личные и групповые сообщения, ответы и реакции.",
+      f2t: "Голосовые и видеозвонки", f2p: "Звонки между контактами Root прямо из чата.",
+      f3t: "Голосовые сообщения", f3p: "Проведите, чтобы записать и отправить, когда печатать неудобно.",
+      f4t: "Фото и файлы", f4p: "Отправляйте фото и документы до 3 МБ.",
+      f5t: "Группы", f5p: "Закрытые группы по приглашению или открытые, с ролями участников.",
+      f6t: "Контроль над контактами", f6p: "Запросы на контакт и блокировка тех, кого вы не хотите слышать.",
+      secTitle: "Безопасность простыми словами",
+      sec1: "Сообщения шифруются на вашем устройстве перед отправкой и расшифровываются только на устройстве того, кому вы пишете.",
+      sec2: "Аккаунт состоит из Root ID и пароля восстановления. К нему не привязаны ни номер телефона, ни почта.",
+      sec3: "Вы можете сверить код безопасности с контактом и убедиться, что между вами никого нет.",
+      sec4: "Root не продаёт данные пользователей третьим лицам.",
+      asideT: "Сохраните пароль восстановления", asideP: "Он восстанавливает вашу identity на новом устройстве. Root не хранит ваш телефон или почту, поэтому другого способа подтвердить, что аккаунт ваш, нет.",
+      privacyLink: "Читать политику приватности",
+      dlTitle: "Где взять Root",
+      dlIosB: "На проверке", dlIosP: "Приложение проходит проверку App Store. Ссылка для скачивания появится здесь после одобрения.",
+      dlWinB: "В разработке", dlWinP: "Версия для Windows разрабатывается. Она будет работать с тем же Root ID, что и приложение на телефоне.",
+      supTitle: "Поддержка ROOT", supP: "Есть вопрос о приложении, аккаунте или приватности? Напишите нам и опишите, что произошло.", supBtn: "Написать письмо",
+      footPrivacy: "Политика приватности"
+    }
+  };
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var EN = {};
+  for (var i = 0; i < nodes.length; i++) EN[nodes[i].getAttribute("data-i18n")] = nodes[i].textContent;
+  T.en = EN;
+
+  function apply(lang) {
+    if (!T[lang]) lang = "en";
+    document.documentElement.lang = lang;
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      nodes[i].textContent = T[lang][k] || EN[k];
+    }
+    var btns = document.querySelectorAll(".langs button");
+    for (var j = 0; j < btns.length; j++) btns[j].setAttribute("aria-pressed", String(btns[j].getAttribute("data-lang") === lang));
+    try { localStorage.setItem("root-lang", lang); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("root-lang"); } catch (e) {}
+  var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+  apply(saved || (T[nav] ? nav : "en"));
+  var btns = document.querySelectorAll(".langs button");
+  for (var b = 0; b < btns.length; b++) btns[b].addEventListener("click", function () { apply(this.getAttribute("data-lang")); });
+})();
+</script>
 </body>
 </html>
